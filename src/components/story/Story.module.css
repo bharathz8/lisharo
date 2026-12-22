@@ -1,0 +1,138 @@
+.story {
+  --rail:clamp(64px,10svh,96px);
+  --cap:72px;
+  position:relative;
+  background:#200811;
+  color:#fff4e2;
+  isolation:isolate;
+}
+.theatre {
+  position:sticky;
+  top:0;
+  height:100svh;
+  margin-bottom:-100svh;
+  pointer-events:none;
+  overflow:clip;
+  z-index:2;
+}
+.story::before {
+  content:"";display:block;position:sticky;top:0;height:100svh;margin-bottom:-100svh;
+  background:radial-gradient(ellipse 60% 85% at 74% 44%,#812e37,#4b101f 52%,#250811 100%);
+  overflow:hidden;
+}
+
+.stage {position:absolute;inset:72px 0 var(--rail) 43%;display:grid;place-items:center}
+.stage canvas {position:absolute;right:0;width:100vw;height:100%;opacity:0;transition:opacity .45s}
+.stage canvas[data-ready] {opacity:1}
+.poster {
+  position:absolute;width:62%;height:69%;background:center/contain no-repeat;
+  transform:rotate(8deg);filter:drop-shadow(12px 25px 24px #160004aa)
+}
+.stage:has(canvas[data-ready]) .poster {visibility:hidden}
+.orbit {
+  position:absolute;width:min(91%,75svh);aspect-ratio:1;
+  border:1px solid #ffe2ac33;border-radius:50%;transform:rotate(-19deg);
+}
+.orbit::before,.orbit::after {
+  content:"";position:absolute;inset:3%;border:1px dashed #ffdfa839;border-radius:50%;
+}
+.orbit::after {inset:12%;border:1px solid #ffdfa821}
+.orbit i {position:absolute;width:9px;height:9px;background:#efd094;transform:rotate(45deg);box-shadow:0 0 16px #e49747}
+.orbit i:first-child {top:50%;left:-5px}
+.orbit i:nth-child(2) {top:-5px;left:50%}
+.orbit i:last-child {top:50%;right:-5px}
+.story article {
+  position:relative;
+  padding:calc(var(--cap) + 3svh) var(--gutter) calc(var(--rail) + 3svh);
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  pointer-events:none;
+}
+ .copy {width:42%;max-width:610px;pointer-events:auto}
+.story :is(h1,h2) {
+  font:400 min(6.9vw,118px)/.94 var(--font-cormorant),Georgia,serif;
+  letter-spacing:-.054em;margin:28px 0;
+}
+.story h2 {font-size:clamp(46px,5.25vw,88px)}
+.story article:last-child h2 {font-size:clamp(40px,4.65vw,78px)}
+.story em {display:block;color:#ffce9a}
+.copy p:not(.label) {font-size:clamp(16px,1.21vw,20px);color:#efddd6;line-height:1.63;margin:1em 0;max-width:31em}
+.label,.rail,.next,.restart, .copy summary {
+  font:500 11px/1.6 var(--font-manrope),sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  color:#ecca9b;
+}
+.label span {margin-inline:12px}
+.label::before {content:"";display:inline-block;width:34px;height:1px;vertical-align:middle;background:#d1a169;margin-right:14px}
+.action,.next,.restart,.rail label,.rail>button {display:inline-flex;align-items:center;gap:13px}
+.action {
+  margin-top:18px;
+  font:600 14px/1.5 var(--font-manrope),sans-serif;
+  padding:16px 24px;
+  background:#ffefd5;
+  border-radius:40px;
+  color:#461020;
+  transition:background .3s, translate .3s;
+}
+.action:hover {background:#fcce99;translate:0 -2px}
+.restart {margin:15px 0 0 20px}
+.next {margin-top:22px;padding-bottom:7px;border-bottom:1px solid #ffdc9655}
+.copy details {margin-top:18px}
+.copy summary {cursor:pointer;color:#eadac4}
+.copy details p:not(.label),.copy cite {font-size:14px}
+.rail {
+  position:absolute;bottom:0;left:0;right:0;padding-inline:var(--gutter);height:var(--rail);background:#260a14;
+  display:flex;align-items:center;gap:5%;justify-content:space-between;
+  border-top:1px solid #ffedcb40;pointer-events:auto;
+}
+.rail label {position:relative;min-width:106px;min-height:44px}
+.rail select {position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;color:#35131b}
+.rail>button {color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;min-height:44px}
+.story :is(button,a,summary):focus-visible,.rail label:focus-within {outline:2px solid #ffd588;outline-offset:4px}
+.track {flex:1;display:flex;position:relative;justify-content:space-between;align-items:center}
+.track::before,.track::after {
+  content:"";position:absolute;inset-inline:2.5%;height:1px;background:#fbd5964f;
+}
+.track::after {background:#ffd298;transform-origin:left;transform:scaleX(var(--progress,0))}
+.track button {position:relative;z-index:1;width:5%;height:44px;display:grid;place-items:center}
+.track button::before {content:"";width:6px;height:6px;rotate:45deg;background:#bb8c72;transition:scale .3s}
+.track button:hover::before,.track button[aria-current]::before {background:#ffdfa7;scale:1.5;outline:1px solid #ffdfa761;outline-offset:3px}
+@media(max-width:940px) {
+  .story {--rail:56px;--cap:calc(72px + 35svh)}
+  .theatre {background:none}
+  .stage {inset:0 0 auto;height:var(--cap);background:radial-gradient(ellipse at 55% 56%,#82303a,#200811 73%)}
+  .stage canvas {height:35svh;bottom:0}
+  .story article:not(:first-of-type) {scroll-margin-top:calc(var(--cap) - 16px);padding-top:36px;min-height:calc(100svh - var(--cap) - 16px)}
+  .story article:not(:last-of-type) {padding-bottom:44px}
+  .story article:first-of-type {padding-bottom:var(--rail)}
+  .stage::after {content:"";position:absolute;bottom:-20px;width:100%;height:20px;background:linear-gradient(#200811,transparent)}
+  .story::before {display:none}
+  .poster {bottom:3svh}
+  .orbit {width:33svh;bottom:1svh}
+  .story article {padding-top:calc(var(--cap) + 20px);padding-bottom:calc(var(--rail) + 26px)}
+  .copy {width:100%;margin:auto;display:block;opacity:1}
+  .poster {height:29svh}
+  .story article:first-of-type .copy {text-align:center}
+  .story :is(h1,h2) {font-size:clamp(39px,11vw,66px);margin:16px 0}
+  .copy p:not(.label) {font-size:15px}
+  .story article:first-of-type .copy p {margin-inline:auto}
+  .label,.rail,.next,.restart {font-size:9.5px}
+  .label::before {display:none}
+  .action {padding:13px 19px;font-size:13px;margin-top:5px}
+  .rail {left:0;right:0;padding-inline:var(--gutter);background:#260b15}
+  .rail label {min-width:83px}
+  .rail>button span {display:none}
+  .rail>button {justify-content:center;width:32px}
+  .track button {width:10%}
+  .track button::before {width:4px;height:4px}
+  .track::before,.track::after {inset-inline:5%}
+}
+@media(max-height:530px) and (orientation:landscape) {
+  .story {--rail:42px;--cap:calc(72px + 31svh)}
+  .stage canvas {height:31svh}
+  .poster {height:27svh}
+  .orbit {width:29svh}
+}
+.rail .track button[aria-current] {box-shadow:none;padding:0}
